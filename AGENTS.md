@@ -272,8 +272,7 @@ make logs
 
 - Pin GitHub Actions to full commit SHAs with readable version comments.
 - Keep workflow permissions minimal and explicit.
-- Use four-space indentation in `.github/workflows/*.yml`; the more compact
-  two-space rule still applies to Compose and other YAML.
+- Use two-space indentation in all YAML, including GitHub Actions workflows and Compose.
 - Start every workflow with the established copyright, license, and filename
   summary block; do not add a YAML document-start marker.
 - Explain trigger policy, job responsibility, and each logical step group with

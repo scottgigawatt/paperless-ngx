@@ -25,15 +25,32 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/scottgigawatt/paperless-ngx?label=Archive%20License&amp;style=flat&amp;logo=apache&amp;logoColor=white&amp;color=D7263D&amp;labelColor=D7263D" alt="Apache 2.0 license" /></a>
-  <a href="https://github.com/scottgigawatt/paperless-ngx/commits/main"><img src="https://img.shields.io/github/last-commit/scottgigawatt/paperless-ngx?label=Last%20Scan&amp;style=flat&amp;logo=git&amp;logoColor=white&amp;color=C45100&amp;labelColor=C45100" alt="Latest commit" /></a>
-  <a href="https://github.com/scottgigawatt/paperless-ngx"><img src="https://img.shields.io/github/repo-size/scottgigawatt/paperless-ngx?label=Filing%20Cabinet&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=8C6900&amp;labelColor=8C6900" alt="Repository size" /></a>
+  <a href="https://github.com/scottgigawatt/paperless-ngx/releases/latest"><img src="https://img.shields.io/github/release-date/scottgigawatt/paperless-ngx?label=Decree%20date&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=D7263D&amp;labelColor=D7263D" alt="Date of latest release" /></a>
+  <a href="https://github.com/scottgigawatt/paperless-ngx/compare"><img src="https://img.shields.io/github/commits-since/scottgigawatt/paperless-ngx/latest/main?label=Since%20decree&amp;style=flat&amp;logo=git&amp;logoColor=white&amp;sort=semver&amp;color=C74B09&amp;labelColor=C74B09" alt="Commits on main since latest release" /></a>
+  <a href="https://github.com/scottgigawatt/paperless-ngx/commits/main"><img src="https://img.shields.io/github/last-commit/scottgigawatt/paperless-ngx?label=Last%20Scan&amp;style=flat&amp;logo=git&amp;logoColor=white&amp;color=9C6200&amp;labelColor=9C6200" alt="Latest commit" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/scottgigawatt/paperless-ngx/actions/workflows/validate-pr.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/paperless-ngx/validate-pr.yml?event=pull_request&amp;label=Validation&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=16823B&amp;labelColor=16823B" alt="Compose validation workflow status" /></a>
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/scottgigawatt/paperless-ngx"><img src="https://img.shields.io/ossf-scorecard/github.com/scottgigawatt/paperless-ngx?label=OpenSSF%20Scorecard&amp;style=flat&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAxIDIgNXY2YzAgNiA0LjMgMTAuMiAxMCAxMiA1LjctMS44IDEwLTYgMTAtMTJWNXptMCAzIDcgM3Y0YzAgNC4zLTIuOSA3LjctNyA5LjRDNy45IDE4LjcgNSAxNS4zIDUgMTFWN3oiLz48L3N2Zz4%3D&amp;logoColor=white&amp;color=007D9C&amp;labelColor=007D9C" alt="OpenSSF Scorecard score" /></a>
-  <a href="docs/SECURITY.md"><img src="https://img.shields.io/badge/Security-View%20policy-5138B6?label=Security&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=5138B6&amp;labelColor=5138B6" alt="Security policy and private reporting" /></a>
+  <a href="https://github.com/scottgigawatt/paperless-ngx/graphs/commit-activity"><img src="https://img.shields.io/github/commit-activity/y/scottgigawatt/paperless-ngx?label=Filing%20activity&amp;style=flat&amp;logo=git&amp;logoColor=white&amp;color=6B7400&amp;labelColor=6B7400" alt="Commits during the past year" /></a>
+  <a href="https://github.com/scottgigawatt/paperless-ngx/issues"><img src="https://img.shields.io/github/issues/scottgigawatt/paperless-ngx?label=Open%20cases&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=387F19&amp;labelColor=387F19" alt="Open GitHub issues" /></a>
+  <a href="https://github.com/scottgigawatt/paperless-ngx/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/scottgigawatt/paperless-ngx?label=Closed%20cases&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=10824A&amp;labelColor=10824A" alt="Closed GitHub issues" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/scottgigawatt/paperless-ngx/pulls?q=is%3Apr+is%3Aclosed"><img src="https://img.shields.io/github/issues-pr-closed/scottgigawatt/paperless-ngx?label=Filed%20requests&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=008177&amp;labelColor=008177" alt="Closed GitHub pull requests" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/scottgigawatt/paperless-ngx?label=Archive%20License&amp;style=flat&amp;logo=apache&amp;logoColor=white&amp;color=007D9C&amp;labelColor=007D9C" alt="Apache 2.0 license" /></a>
+  <a href="https://github.com/scottgigawatt/paperless-ngx/tree/main"><img src="https://img.shields.io/github/languages/code-size/scottgigawatt/paperless-ngx?label=Code%20archive&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=2A58C1&amp;labelColor=2A58C1" alt="Repository code size" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/scottgigawatt/paperless-ngx"><img src="https://img.shields.io/github/repo-size/scottgigawatt/paperless-ngx?label=Filing%20Cabinet&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=483FBB&amp;labelColor=483FBB" alt="Repository size" /></a>
+  <a href="https://github.com/scottgigawatt/paperless-ngx/actions/workflows/validate-pr.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/paperless-ngx/validate-pr.yml?event=pull_request&amp;label=Validation&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=6A3AB4&amp;labelColor=6A3AB4" alt="Compose validation workflow status" /></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/scottgigawatt/paperless-ngx"><img src="https://img.shields.io/ossf-scorecard/github.com/scottgigawatt/paperless-ngx?label=OpenSSF%20Scorecard&amp;style=flat&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAxIDIgNXY2YzAgNiA0LjMgMTAuMiAxMCAxMiA1LjctMS44IDEwLTYgMTAtMTJWNXptMCAzIDcgM3Y0YzAgNC4zLTIuOSA3LjctNyA5LjRDNy45IDE4LjcgNSAxNS4zIDUgMTFWN3oiLz48L3N2Zz4%3D&amp;logoColor=white&amp;color=8D34AC&amp;labelColor=8D34AC" alt="OpenSSF Scorecard score" /></a>
+</p>
+
+<p align="center">
+  <a href="docs/SECURITY.md"><img src="https://img.shields.io/badge/Security-View%20policy-5138B6?label=Security&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=AC2A97&amp;labelColor=AC2A97" alt="Security policy and private reporting" /></a>
+  <a href="https://github.com/scottgigawatt/paperless-ngx"><img src="https://img.shields.io/badge/dynamic/xml?label=Visiting%20clerks&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;url=https%3A%2F%2Fvisitor-badge.laobi.icu%2Fbadge%3Fpage_id%3Dscottgigawatt.paperless-ngx&amp;query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D&amp;color=C72975&amp;labelColor=C72975" alt="Cached visitor-badge request count, not unique visitors" /></a>
 </p>
 
 <p align="center">─── ⛧ ───</p>
@@ -43,7 +60,7 @@
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/BpEGzWwGYf"><img src="https://img.shields.io/discord/1403601106315116626?label=%F0%9F%94%A5HADES%F0%9F%94%A5&amp;style=flat&amp;logo=discord&amp;logoColor=white&amp;color=C42878&amp;labelColor=C42878" alt="HADES Discord community" /></a>
+  <a href="https://discord.gg/BpEGzWwGYf"><img src="https://img.shields.io/discord/1403601106315116626?label=%F0%9F%94%A5HADES%F0%9F%94%A5&amp;style=flat&amp;logo=discord&amp;logoColor=white&amp;color=D62F65&amp;labelColor=D62F65" alt="HADES Discord community" /></a>
 </p>
 
 <hr />

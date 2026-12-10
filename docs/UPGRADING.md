@@ -158,7 +158,7 @@ Leave the [Gotenberg 9 proposal](https://github.com/scottgigawatt/paperless-ngx/
 
 1. Stop the companion and back up its complete `PAPERLESS_AI_CONFIG_PATH` directory separately from the core archive backup.
 2. If an internet-reachable v3 instance has unexpected credentials or endpoints, preserve the old data for investigation and configure v4 with a new empty data directory. Replace its Paperless API token and AI-provider keys and review access logs. Do not migrate suspected compromised settings.
-3. Set `PAPERLESS_AI_TAG=4.5.1` in `.env` and review the [4.5 data and permission checkpoints](#review-paperless-ai-45-data-and-permissions) before first start. Keep the existing `/app/data` mount for trusted migrations. V4 imports legacy state at first start and retains the old files; its rebuilt search index can download an embedding model.
+3. Set `PAPERLESS_AI_TAG=4.9.3` in `.env` and review the [4.5 data and permission checkpoints](#review-paperless-ai-45-data-and-permissions) and [4.9 migration checkpoints](#review-paperless-ai-49-migrations) before first start. Keep the existing `/app/data` mount for trusted migrations. V4 imports legacy state at first start and retains the old files; its rebuilt search index can download an embedding model.
 4. Remove obsolete `PUID`, `PGID`, and `RAG_SERVICE_URL` companion settings and `RAG_SERVICE_ENABLED` unless an environment override is intentional. The checked-in Compose service now runs with `DEFAULT_UID:DEFAULT_GID`; ensure that identity can write the companion data directory. Its healthcheck uses Node, which is included in v4.
 5. Start only the companion after the core archive is healthy. Confirm migration messages, sign in with the existing account, review settings, and test with a non-sensitive document. Complete initial setup behind restricted access.
 
@@ -176,11 +176,17 @@ See the [Paperless 3.5 release notes](https://github.com/paperless-ngx/paperless
 
 ## Review Paperless-AI 4.5 data and permissions
 
-The reviewed companion update is `4.5.1`. Existing deployments remain in companion mode; the new standalone archive is opt-in. Keep the complete AI data-directory backup and earlier compromise-recovery precautions before starting it.
+Starting with Paperless-AI 4.5, existing deployments remain in companion mode; the new standalone archive is opt-in. Keep the complete AI data-directory backup and earlier compromise-recovery precautions before starting it.
 
 At first start, automatic migrations move the search index into `data/index.db` and keep a backup under `data/backups/`. Allow extra startup time for a large archive. Existing accounts become administrators; review account roles and API-key permissions, including administration, document deletion, and label management. Watch folders must be outside the AI data and file-storage directories.
 
 After migration, verify the companion can reach the internal Paperless API, sign in, and process a non-sensitive test document. Review the [pinned 4.5 upgrade instructions](https://github.com/clusterzx/paperless-ai/blob/v4.5.1/docs/guide/upgrading.md#to-45) before accepting the update. Retain the verified backup; changing image tags back does not undo schema or metadata changes.
+
+## Review Paperless-AI 4.9 migrations
+
+For an existing 4.5.1 companion, stop the companion and back up its complete data directory before setting `PAPERLESS_AI_TAG=4.9.3`. The 4.8 and 4.9 database migrations run automatically when the companion starts. Keep the verified backup until you have signed in with the existing account, confirmed the saved settings and internal Paperless API connection, and processed a non-sensitive document. Restore the backed-up data directory if you need to return to 4.5.1.
+
+Scripts that sign in with a password and use a session cookie must send `X-Requested-With: XMLHttpRequest` on requests that change state. API-key scripts can keep their existing authentication. See the [4.7.1 authentication change](https://github.com/clusterzx/paperless-ai/releases/tag/v4.7.1) and the [4.8.0](https://github.com/clusterzx/paperless-ai/releases/tag/v4.8.0) and [4.9.0](https://github.com/clusterzx/paperless-ai/releases/tag/v4.9.0) migration notes.
 
 ## Start and verify the upgraded stack
 

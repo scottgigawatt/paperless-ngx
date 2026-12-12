@@ -27,6 +27,12 @@ Paperless upgrades may run irreversible database migrations. Treat the image tag
 
 HADES calls this the Change Control Ritual. It resembles ordinary preparation, but the checklist is printed on heavier paper and everyone looks haunted.
 
+## Adopt the shared healthcheck settings
+
+When upgrading from service-specific healthcheck settings, copy the four `DEFAULT_HEALTHCHECK_*` assignments from [`example.env`](../example.env) into your existing `.env`. Review any custom per-service timings and choose shared values for your host. The old per-service keys can be removed once you have transferred any choices you want to keep.
+
+Keep the existing `COMPOSE_PROJECT_NAME` and use the same project name in your deployment tool so Compose continues managing the existing stack. Run `make config` with the updated settings before recreating services.
+
 ## Review PostgreSQL data mounts
 
 The official PostgreSQL image requires different container mount targets:

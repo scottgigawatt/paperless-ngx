@@ -16,11 +16,6 @@
 #
 
 #
-# Define the project name for this stack.
-#
-name: ${COMPOSE_PROJECT_NAME}
-
-#
 # Setup default properties for all containers.
 #
 x-default-container: &default-container  # YAML anchor for default container settings
@@ -52,6 +47,11 @@ x-default-healthcheck-settings: &default-healthcheck-settings  # YAML anchor for
 #
 x-disable-watchtower-updates: &disable-watchtower-updates  # Disable unattended Watchtower updates
   - "com.centurylinklabs.watchtower.enable=false"          # Require intentional updates for this container
+
+#
+# Define the project name for this stack.
+#
+name: ${COMPOSE_PROJECT_NAME}
 
 #
 # Define the services used in this stack.

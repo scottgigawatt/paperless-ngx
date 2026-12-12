@@ -16,6 +16,11 @@
 #
 
 #
+# Define the project name for this stack.
+#
+name: ${COMPOSE_PROJECT_NAME}
+
+#
 # Setup default properties for all containers.
 #
 x-default-container: &default-container  # YAML anchor for default container settings
@@ -28,6 +33,15 @@ x-default-container: &default-container  # YAML anchor for default container set
     options:                             # Configure log rotation limits
       max-size: ${LOG_MAX_SIZE}          # Maximum size of each rotated log file
       max-file: ${LOG_MAX_FILE}          # Maximum number of log files retained
+
+#
+# Shared healthcheck timing settings.
+#
+x-default-healthcheck-settings: &default-healthcheck-settings  # YAML anchor for healthcheck settings
+  interval: ${DEFAULT_HEALTHCHECK_INTERVAL}                    # Run the check at this interval
+  timeout: ${DEFAULT_HEALTHCHECK_TIMEOUT}                      # Fail if the check exceeds this duration
+  start_period: ${DEFAULT_HEALTHCHECK_START_PERIOD}            # Grace period before failed checks count
+  retries: ${DEFAULT_HEALTHCHECK_RETRIES}                      # Mark unhealthy after this many consecutive failures
 
 #
 # Labels for containers that should not be updated unattended by Watchtower.
@@ -79,13 +93,11 @@ services:
 
     # Report healthy when the authenticated broker responds
     healthcheck:
+      <<: *default-healthcheck-settings
       test:  # Ping Redis through the bundled client
         - CMD
         - redis-cli
         - ping
-      timeout: ${REDIS_HEALTHCHECK_TIMEOUT}    # Fail if the check exceeds this duration
-      interval: ${REDIS_HEALTHCHECK_INTERVAL}  # Run the check at this interval
-      retries: ${REDIS_HEALTHCHECK_RETRIES}    # Mark unhealthy after this many failures
 
   #
   # Configure PostgreSQL for Paperless metadata and application state.
@@ -116,6 +128,7 @@ services:
 
     # Report healthy when the configured database accepts connections
     healthcheck:
+      <<: *default-healthcheck-settings
       test:  # Query PostgreSQL readiness without printing secrets
         - CMD
         - pg_isready
@@ -124,9 +137,6 @@ services:
         - ${POSTGRES_DB}
         - -U
         - ${POSTGRES_USER}
-      timeout: ${POSTGRES_HEALTHCHECK_TIMEOUT}    # Fail if the check exceeds this duration
-      interval: ${POSTGRES_HEALTHCHECK_INTERVAL}  # Run the check at this interval
-      retries: ${POSTGRES_HEALTHCHECK_RETRIES}    # Mark unhealthy after this many failures
 
   #
   # Configure Gotenberg to convert Office and email content into PDF files.
@@ -149,6 +159,7 @@ services:
 
     # Report healthy when the conversion API responds successfully
     healthcheck:
+      <<: *default-healthcheck-settings
       test:  # Request the upstream application health endpoint
         - CMD
         - curl
@@ -156,10 +167,6 @@ services:
         - --max-time
         - "2"
         - http://127.0.0.1:3000/health
-      timeout: ${GOTENBERG_HEALTHCHECK_TIMEOUT}            # Fail if the check exceeds this duration
-      interval: ${GOTENBERG_HEALTHCHECK_INTERVAL}          # Run the check at this interval
-      start_period: ${GOTENBERG_HEALTHCHECK_START_PERIOD}  # Allow conversion engines to initialize
-      retries: ${GOTENBERG_HEALTHCHECK_RETRIES}            # Mark unhealthy after this many failures
 
   #
   # Configure Apache Tika to extract text and metadata from Office documents.
@@ -241,6 +248,7 @@ services:
 
     # Report healthy when the web application responds successfully
     healthcheck:
+      <<: *default-healthcheck-settings
       test:  # Request the local application endpoint
         - CMD
         - curl
@@ -248,10 +256,6 @@ services:
         - --max-time
         - "2"
         - http://localhost:8000
-      timeout: ${PAPERLESS_HEALTHCHECK_TIMEOUT}            # Fail if the check exceeds this duration
-      interval: ${PAPERLESS_HEALTHCHECK_INTERVAL}          # Run the check at this interval
-      start_period: ${PAPERLESS_HEALTHCHECK_START_PERIOD}  # Allow database migrations and startup work
-      retries: ${PAPERLESS_HEALTHCHECK_RETRIES}            # Mark unhealthy after this many failures
 
     # Specify container service dependencies
     depends_on:
@@ -269,11 +273,11 @@ services:
   #
   paperless-ai:
     # Docker image and container information
-    <<: *default-container                           # Pull in default container settings
+    <<: *default-container                             # Pull in default container settings
     image: clusterzx/paperless-ai:${PAPERLESS_AI_TAG}  # Run the reviewed Paperless-AI version
     container_name: paperless-ai-${PAPERLESS_AI_TAG}   # Append the image tag to the container name
-    hostname: paperless-ai                           # Set the internal companion hostname
-    user: ${DEFAULT_UID}:${DEFAULT_GID}               # Run Node with the host data directory owner
+    hostname: paperless-ai                             # Set the internal companion hostname
+    user: ${DEFAULT_UID}:${DEFAULT_GID}                # Run Node with the host data directory owner
 
     # Drop all Linux capabilities from the companion container
     cap_drop:
@@ -292,15 +296,12 @@ services:
 
     # Use the Node runtime included in v4; the image does not ship curl
     healthcheck:
+      <<: *default-healthcheck-settings
       test:  # Request the upstream application health endpoint
         - CMD
         - node
         - -e
         - "fetch('http://127.0.0.1:3000/health', {signal: AbortSignal.timeout(4000)}).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
-      timeout: ${PAPERLESS_AI_HEALTHCHECK_TIMEOUT}            # Fail if the check exceeds this duration
-      interval: ${PAPERLESS_AI_HEALTHCHECK_INTERVAL}          # Run the check at this interval
-      start_period: ${PAPERLESS_AI_HEALTHCHECK_START_PERIOD}  # Allow companion initialization work
-      retries: ${PAPERLESS_AI_HEALTHCHECK_RETRIES}            # Mark unhealthy after this many failures
 
     # Specify container service dependencies
     depends_on:
